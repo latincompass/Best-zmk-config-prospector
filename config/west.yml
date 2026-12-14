@@ -2,16 +2,21 @@ manifest:
   remotes:
     - name: zmkfirmware
       url-base: https://github.com/zmkfirmware
+    - name: badjeff
+      url-base: https://github.com/badjeff
     - name: prospector
-      url-base: https://github.com/t-ogura
+      url-base: https://github.com/latincompass
   projects:
+    # badjeff's ZMK fork is required: it carries the mouse-key behaviours and
+    # tracks the same base as the moudabella peripheral, guaranteeing that the
+    # BLE split transport on both sides speaks the identical protocol.
     - name: zmk
-      remote: zmkfirmware
+      remote: badjeff
       revision: main
       import: app/west.yml
-    - name: prospector-zmk-module
+    - name: prospector-mouse-dongle
       remote: prospector
-      revision: v2.2.3
-      path: modules/prospector-zmk-module
+      revision: main
+      path: modules/prospector-mouse-dongle
   self:
     path: config
