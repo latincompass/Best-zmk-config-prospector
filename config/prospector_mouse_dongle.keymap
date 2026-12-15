@@ -60,6 +60,15 @@
         };
     };
 
+    /* ec_s raises INPUT_REL_WHEEL on its own device. mou0_listener in the
+     * shield overlay only listens to &mou0_split (PMW motion), so without
+     * this listener the encoder events never reach the HID mouse report. */
+    ec_s_listener: ec_s_listener {
+        compatible = "zmk,input-listener";
+        status = "okay";
+        device = <&ec_s>;
+    };
+
     keymap {
         compatible = "zmk,keymap";
 
