@@ -69,6 +69,20 @@
         device = <&ec_s>;
     };
 
+    /* Split EC11 events arrive at sensor_index 0. A disabled mock sensor
+     * establishes that index so forwarded events reach the default layer's
+     * rot_enc binding on the central. */
+    mock_scroll: mock_scroll {
+        compatible = "zmk,sensor-encoder-mock";
+        status = "disabled";
+    };
+
+    sensors: sensors {
+        compatible = "zmk,keymap-sensors";
+        sensors = <&mock_scroll>;
+        triggers-per-rotation = <20>;
+    };
+
     keymap {
         compatible = "zmk,keymap";
 
